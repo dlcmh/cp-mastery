@@ -1,0 +1,4 @@
+[alias]
+rq = "run --quiet"
+rr = "run --quiet --release"
+sb = "run --quiet -p sandbox"

@@ -1,0 +1,56 @@
+# --- Rust / Cargo ---
+/target/
+**/*.rs.bk
+*.pdb
+# Keep Cargo.lock tracked if you want reproducible dependency versions across machines;
+# uncomment the line below if you prefer not to track it:
+# Cargo.lock
+
+# --- C++ / CMake / Ninja ---
+/build/
+/out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.ninja
+.ninja_deps
+.ninja_log
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+*.dSYM/
+
+# --- Competitive Programming Scratch Files ---
+# Keep sample inputs/outputs local so test data doesn't clutter commits
+**/input.txt
+**/output.txt
+**/expected.txt
+/sandbox/
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Editors & Language Servers (VS Code / clangd / LazyVim) ---
+.cache/
+.clangd/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore local VS Code caches while keeping shared tasks/settings if desired
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

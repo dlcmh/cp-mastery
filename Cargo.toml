@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = [
+    "common/rust",
+    "phase01_basics",
+    "sandbox",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+
+[workspace.lints.rust]
+unused_must_use = "warn"

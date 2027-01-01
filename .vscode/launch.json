@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Active C++ File",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/${fileBasenameNoExtension}_cpp",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stdio": ["${workspaceFolder}/${relativeFileDirname}/../input.txt", null, null],
+            "preLaunchTask": "CP: Build Active File"
+        },
+        {
+            "name": "Debug Active Rust File",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/target/debug/${fileBasenameNoExtension}",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stdio": ["${workspaceFolder}/${relativeFileDirname}/../../input.txt", null, null],
+            "preLaunchTask": "CP: Build Active File"
+        }
+    ]
+}

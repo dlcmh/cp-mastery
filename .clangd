@@ -1,0 +1,22 @@
+CompileFlags:
+  CompilationDatabase: build
+  Add:
+    - -std=c++23
+    - -I/Users/dlcmh/dev/cp-mastery/common/cpp
+    - -Wall
+    - -Wextra
+    - -Wshadow
+    - -DLOCAL
+
+Diagnostics:
+  UnusedIncludes: None
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - performance-*
+      - modernize-use-nullptr
+      - modernize-use-override
+    Remove:
+      - bugprone-easily-swappable-parameters
+      - bugprone-narrowing-conversions
+      - modernize-use-trailing-return-type
