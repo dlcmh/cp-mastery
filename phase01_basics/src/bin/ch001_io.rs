@@ -1,27 +1,18 @@
-use cp_template::{Scanner, read_stdin};
-use std::io::{self, BufWriter, Write};
-
-fn solve(sc: &mut Scanner, out: &mut impl Write) {
-    let n: usize = sc.next();
-    let a: Vec<i64> = (0..n).map(|_| sc.next()).collect();
-
-    // Standard Rust debug macro (prints to stderr)
-    #[cfg(debug_assertions)]
-    eprintln!("[DBG] a = {a:?}");
-
-    let total: i64 = a.iter().sum();
-    writeln!(out, "{total}").unwrap();
-}
+use std::io::{self, Read};
 
 fn main() {
-    let input = read_stdin();
-    let mut sc = Scanner::new(&input);
+    let mut input = String::new();
+    io::stdin().lock().read_to_string(&mut input).unwrap();
 
-    let stdout = io::stdout();
-    let mut out = BufWriter::new(stdout.lock());
+    let nums: Vec<i64> = input
+        .split_whitespace()
+        .map(|x| x.parse().unwrap())
+        .collect();
 
-    let t: usize = sc.next();
-    for _ in 0..t {
-        solve(&mut sc, &mut out);
+    let t = nums[0] as usize;
+    for i in 0..t {
+        let a = nums[1 + i * 2];
+        let b = nums[2 + i * 2];
+        println!("{}", a + b);
     }
 }

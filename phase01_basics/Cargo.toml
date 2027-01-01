@@ -3,8 +3,5 @@ name = "phase01_basics"
 edition.workspace = true
 version.workspace = true
 
-[dependencies]
-cp_template = { path = "../common/rust" }
-
 [lints]
 workspace = true

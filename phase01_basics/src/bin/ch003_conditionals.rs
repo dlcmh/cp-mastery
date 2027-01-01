@@ -1,46 +1,21 @@
-use cp_template::{Scanner, read_stdin};
-use std::io::{self, BufWriter, Write};
-
-fn classify_tier(rating: i64, verified: i32) -> &'static str {
-    if rating < 0 {
-        "INVALID"
-    } else if rating >= 2400 {
-        if verified != 0 {
-            "GRANDMASTER+"
-        } else {
-            "GRANDMASTER"
-        }
-    } else if rating >= 1900 {
-        "CANDIDATE"
-    } else if rating >= 1200 {
-        "SPECIALIST"
-    } else {
-        "NEWBIE"
-    }
-}
-
-fn solve(sc: &mut Scanner, out: &mut impl Write) {
-    let n: usize = sc.next();
-
-    for i in 0..n {
-        let rating: i64 = sc.next();
-        let verified: i32 = sc.next();
-
-        let tier = classify_tier(rating, verified);
-
-        #[cfg(debug_assertions)]
-        eprintln!("[DBG] i={i}, rating={rating}, verified={verified}, tier={tier}");
-
-        writeln!(out, "{tier}").unwrap();
-    }
-}
+use std::io::{self, Read};
 
 fn main() {
-    let input = read_stdin();
-    let mut sc = Scanner::new(&input);
+    let mut input = String::new();
+    io::stdin().lock().read_to_string(&mut input).unwrap();
+    let score: i32 = input.trim().parse().unwrap();
 
-    let stdout = io::stdout();
-    let mut out = BufWriter::new(stdout.lock());
+    let grade = if score >= 90 {
+        "A"
+    } else if score >= 80 {
+        "B"
+    } else if score >= 70 {
+        "C"
+    } else if score >= 60 {
+        "D"
+    } else {
+        "F"
+    };
 
-    solve(&mut sc, &mut out);
+    println!("{grade}");
 }

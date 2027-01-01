@@ -12,12 +12,12 @@
             "problemMatcher": ["$rustc", "$gcc"]
         },
         {
-            "label": "CP: Build & Run Active File (with input.txt)",
+            "label": "CP: Build & Run Active File (with sample input)",
             "type": "shell",
             "command": "bash",
             "args": [
                 "-c",
-                "file='${file}'; ext='${fileExtname}'; name='${fileBasenameNoExtension}'; pkg=$(echo '${relativeFileDirname}' | cut -d'/' -f1); input=\"$pkg/input.txt\"; if [ \"$ext\" = '.cpp' ]; then cmake --build build --preset debug --target \"${name}_cpp\" && if [ -f \"$input\" ]; then ./build/\"${name}_cpp\" < \"$input\"; else ./build/\"${name}_cpp\"; fi; elif [ \"$ext\" = '.rs' ]; then if [ -f \"$input\" ]; then cargo run -q -p \"$pkg\" --bin \"$name\" < \"$input\"; else cargo run -q -p \"$pkg\" --bin \"$name\"; fi; fi"
+                "file='${file}'; ext='${fileExtname}'; name='${fileBasenameNoExtension}'; pkg=$(echo '${relativeFileDirname}' | cut -d'/' -f1); input=\"$pkg/samples/${name}.in\"; [ -f \"$input\" ] || input=\"$pkg/input.txt\"; if [ \"$ext\" = '.cpp' ]; then cmake --build build --preset debug --target \"${name}_cpp\" && if [ -f \"$input\" ]; then ./build/\"${name}_cpp\" < \"$input\"; else ./build/\"${name}_cpp\"; fi; elif [ \"$ext\" = '.rs' ]; then if [ -f \"$input\" ]; then cargo run -q -p \"$pkg\" --bin \"$name\" < \"$input\"; else cargo run -q -p \"$pkg\" --bin \"$name\"; fi; fi"
             ],
             "group": {
                 "kind": "build",

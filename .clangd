@@ -2,7 +2,6 @@ CompileFlags:
   CompilationDatabase: build
   Add:
     - -std=c++23
-    - -I/Users/dlcmh/dev/cp-mastery/common/cpp
     - -Wall
     - -Wextra
     - -Wshadow

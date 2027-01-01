@@ -1,28 +1,16 @@
-#include "cp.hpp"
-
-void solve() {
-    int n;
-    cin >> n;
-
-    vector<i64> a(n);
-    for (auto& x : a) {
-        cin >> x;
-    }
-
-    dbg(a); // Prints to stderr locally; stripped automatically in release builds
-
-    i64 total = accumulate(a.begin(), a.end(), 0LL);
-    cout << total << '\n';
-}
+#include <iostream>
+using namespace std;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t = 1;
+    int t;
     cin >> t;
     while (t--) {
-        solve();
+        int a, b;
+        cin >> a >> b;
+        cout << a + b << '\n';
     }
     return 0;
 }

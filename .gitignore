@@ -8,6 +8,7 @@
 
 # --- C++ / CMake / Ninja ---
 /build/
+/build-release/
 /out/
 CMakeFiles/
 CMakeCache.txt
@@ -30,7 +31,15 @@ compile_commands.json
 **/input.txt
 **/output.txt
 **/expected.txt
-/sandbox/
+
+# Practice sample expectations are committed even though compiled binaries
+# often use an .out extension.
+!**/samples/*.out
+
+# Track the sandbox skeleton, but keep scratch exercise files local.
+/sandbox/src/bin/
+/sandbox/cpp/*
+!/sandbox/cpp/.gitkeep
 
 # --- macOS ---
 .DS_Store

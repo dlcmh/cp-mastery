@@ -1,0 +1,8 @@
+[package]
+name = "sandbox"
+edition.workspace = true
+version.workspace = true
+
+[lints.rust]
+unused = "allow"
+dead_code = "allow"
